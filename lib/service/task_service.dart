@@ -1,70 +1,53 @@
-import '../model/course.dart';
 import '../model/student_task.dart';
-import 'course_service.dart';
 
-/// UC-04 Manage Tasks, UC-05 View Workload, UC-09 Search and Filter.
-/// Multi-entity: uses CourseService to check the task's Course.
+
 class TaskService {
-  final CourseService courseService;
-  final List<StudentTask> _tasks = [];
-  int _nextId = 1;
+  final List<StudentTask> tasks = [];
+  int nextId = 1;
 
-  TaskService(this.courseService);
-
-  StudentTask createTask({
-    required String courseId,
-    required String title,
-    required DateTime deadline,
-    required int estimatedMinutes,
-    String? notes,
-  }) {
-    Course? course = courseService.findById(courseId);
-    // rule 2
-    if (course == null) {
-      throw ArgumentError('Course not found');
-    }
-    // rule 17
-    if (course.isArchived) {
-      throw StateError('Cannot add task to an archived course');
-    }
-    checkTask(title, estimatedMinutes);
+  StudentTask createTask(
+      String title, String courseName, DateTime deadline, int estimatedMinutes) {
+    checkTask(title, courseName, estimatedMinutes);
 
     StudentTask task = StudentTask(
-      id: 'task-$_nextId',
-      courseId: courseId,
+      id: 'task-$nextId',
       title: title.trim(),
+      courseName: courseName.trim(),
       deadline: deadline,
       estimatedMinutes: estimatedMinutes,
-      createdAt: DateTime.now(),
-      notes: notes,
     );
-    _nextId++;
-    _tasks.add(task);
-    course.addTask(task);
+    nextId++;
+    tasks.add(task);
     return task;
   }
 
-  void editTask(String id,
-      {String? title, DateTime? deadline, int? estimatedMinutes, String? notes}) {
+  void editTask(String id, String title, String courseName, DateTime deadline,
+      int estimatedMinutes) {
     StudentTask? task = findById(id);
     if (task == null) {
       throw ArgumentError('Task not found');
     }
+    
+    checkTask(title, courseName, estimatedMinutes);
 
-    // check first, so a wrong edit changes nothing
-    checkTask(title ?? task.title, estimatedMinutes ?? task.estimatedMinutes);
+    task.title = title.trim();
+    task.courseName = courseName.trim();
+    task.deadline = deadline;
+    task.estimatedMinutes = estimatedMinutes;
+  }
 
-    if (title != null) {
-      task.title = title.trim();
+  
+  void toggleTask(String id, DateTime now) {
+    StudentTask? task = findById(id);
+    if (task == null) {
+      throw ArgumentError('Task not found');
     }
-    if (deadline != null) {
-      task.deadline = deadline;
-    }
-    if (estimatedMinutes != null) {
-      task.estimatedMinutes = estimatedMinutes;
-    }
-    if (notes != null) {
-      task.notes = notes;
+    if (task.status == TaskStatus.completed) {
+      task.status = TaskStatus.pending;
+      task.completedAt = null;
+    } else {
+      task.status = TaskStatus.completed;
+      task.completedAt = now;
     }
   }
 
@@ -73,39 +56,20 @@ class TaskService {
     if (task == null) {
       throw ArgumentError('Task not found');
     }
-    task.markCompleted(now);
+    task.status = TaskStatus.completed;
+    task.completedAt = now;
   }
 
-  void reopenTask(String id) {
+  void deleteTask(String id) {
     StudentTask? task = findById(id);
     if (task == null) {
       throw ArgumentError('Task not found');
     }
-    if (!task.isCompleted) {
-      throw StateError('Task is not completed');
-    }
-    task.reopen();
-  }
-
-  void deleteTask(String id, {required bool confirmed}) {
-    // rule 10
-    if (!confirmed) {
-      throw StateError('Delete must be confirmed');
-    }
-    StudentTask? task = findById(id);
-    if (task == null) {
-      throw ArgumentError('Task not found');
-    }
-    _tasks.remove(task);
-
-    Course? course = courseService.findById(task.courseId);
-    if (course != null) {
-      course.tasks.remove(task);
-    }
+    tasks.remove(task);
   }
 
   StudentTask? findById(String id) {
-    for (StudentTask task in _tasks) {
+    for (StudentTask task in tasks) {
       if (task.id == id) {
         return task;
       }
@@ -113,88 +77,37 @@ class TaskService {
     return null;
   }
 
-  // every task, also completed ones and ones from archived courses (rule 18)
-  List<StudentTask> allTasks() {
-    return List.from(_tasks);
-  }
-
-  List<StudentTask> overdueTasks(DateTime now) {
+  
+  List<StudentTask> taskList(TaskStatus? status) {
     List<StudentTask> result = [];
-    for (StudentTask task in _tasks) {
-      if (task.isOverdue(now)) {
+    for (StudentTask task in tasks) {
+      if (status == null || task.status == status) {
         result.add(task);
       }
     }
+    result.sort((a, b) {
+      if (a.deadline != b.deadline) {
+        return a.deadline.compareTo(b.deadline);
+      }
+      return a.estimatedMinutes.compareTo(b.estimatedMinutes);
+    });
     return result;
   }
 
-  List<StudentTask> dueTodayTasks(DateTime now) {
-    List<StudentTask> result = [];
-    for (StudentTask task in _tasks) {
-      if (!task.isCompleted && task.isDueToday(now) && !task.isOverdue(now)) {
-        result.add(task);
-      }
-    }
-    return result;
+  bool isOverdue(StudentTask task, DateTime now) {
+    DateTime today = DateTime(now.year, now.month, now.day);
+    return task.status == TaskStatus.pending && task.deadline.isBefore(today);
   }
 
-  List<StudentTask> upcomingTasks(DateTime now) {
-    DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
-    List<StudentTask> result = [];
-    for (StudentTask task in _tasks) {
-      if (!task.isCompleted && !task.deadline.isBefore(tomorrow)) {
-        result.add(task);
-      }
-    }
-    return result;
-  }
-
-  List<StudentTask> completedTasks() {
-    List<StudentTask> result = [];
-    for (StudentTask task in _tasks) {
-      if (task.isCompleted) {
-        result.add(task);
-      }
-    }
-    return result;
-  }
-
-  List<StudentTask> search(String keyword) {
-    String key = keyword.trim().toLowerCase();
-    List<StudentTask> result = [];
-    for (StudentTask task in _tasks) {
-      String notes = task.notes ?? '';
-      if (task.title.toLowerCase().contains(key) ||
-          notes.toLowerCase().contains(key)) {
-        result.add(task);
-      }
-    }
-    return result;
-  }
-
-  List<StudentTask> filter({String? courseId, TaskStatus? status}) {
-    List<StudentTask> result = [];
-    for (StudentTask task in _tasks) {
-      // a filter that is null is skipped
-      if (courseId != null && task.courseId != courseId) {
-        continue;
-      }
-      if (status != null && task.status != status) {
-        continue;
-      }
-      result.add(task);
-    }
-    return result;
-  }
-
-  void checkTask(String title, int estimatedMinutes) {
-    // rule 1
+  void checkTask(String title, String courseName, int estimatedMinutes) {
     if (title.trim().isEmpty) {
-      throw ArgumentError('Title cannot be empty');
+      throw ArgumentError('Please enter a task title');
     }
-    // rule 3
-    if (estimatedMinutes <= 0) {
-      throw ArgumentError('Estimated minutes must be more than 0');
+    if (courseName.trim().isEmpty) {
+      throw ArgumentError('Please enter a course name');
+    }
+    if (estimatedMinutes < 5 || estimatedMinutes > 240) {
+      throw ArgumentError('Estimated time must be 5 to 240 minutes');
     }
   }
 }
