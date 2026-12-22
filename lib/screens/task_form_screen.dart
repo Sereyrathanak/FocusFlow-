@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../model/student_task.dart';
 import '../service/task_service.dart';
 
 class TaskFormScreen extends StatefulWidget {
   final TaskService taskService;
+  final StudentTask? task;
 
-  const TaskFormScreen({super.key, required this.taskService});
+  const TaskFormScreen({super.key, required this.taskService, this.task});
 
   @override
   State<TaskFormScreen> createState() {
@@ -21,6 +23,18 @@ class TaskFormScreenState extends State<TaskFormScreen> {
   final TextEditingController minutesController = TextEditingController();
   DateTime? deadline;
   String? deadlineError;
+
+  @override
+  void initState() {
+    super.initState();
+    StudentTask? task = widget.task;
+    if (task != null) {
+      titleController.text = task.title;
+      courseController.text = task.courseName;
+      minutesController.text = task.estimatedMinutes.toString();
+      deadline = task.deadline;
+    }
+  }
 
   @override
   void dispose() {
@@ -81,12 +95,23 @@ class TaskFormScreenState extends State<TaskFormScreen> {
 
     DateTime? pickedDeadline = deadline;
     if (fieldsOk && pickedDeadline != null) {
-      widget.taskService.createTask(
-        titleController.text,
-        courseController.text,
-        pickedDeadline,
-        int.parse(minutesController.text),
-      );
+      StudentTask? task = widget.task;
+      if (task == null) {
+        widget.taskService.createTask(
+          titleController.text,
+          courseController.text,
+          pickedDeadline,
+          int.parse(minutesController.text),
+        );
+      } else {
+        widget.taskService.editTask(
+          task.id,
+          titleController.text,
+          courseController.text,
+          pickedDeadline,
+          int.parse(minutesController.text),
+        );
+      }
       Navigator.pop(context);
     }
   }
@@ -114,8 +139,13 @@ class TaskFormScreenState extends State<TaskFormScreen> {
       );
     }
 
+    String screenTitle = 'Add Task';
+    if (widget.task != null) {
+      screenTitle = 'Edit Task';
+    }
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Task')),
+      appBar: AppBar(title: Text(screenTitle)),
       body: Form(
         key: formKey,
         child: ListView(

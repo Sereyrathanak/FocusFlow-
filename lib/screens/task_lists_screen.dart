@@ -16,14 +16,16 @@ class TaskListScreen extends StatefulWidget {
 }
 
 class TaskListScreenState extends State<TaskListScreen> {
-  Future<void> openAddForm() async {
+  TaskStatus? selectedStatus;
+
+  Future<void> openForm(StudentTask? task) async {
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (context) {
-        return TaskFormScreen(taskService: widget.taskService);
+        return TaskFormScreen(taskService: widget.taskService, task: task);
       }),
     );
-    // Rebuild so the new task shows in the list.
+    
     setState(() {});
   }
 
@@ -61,13 +63,15 @@ class TaskListScreenState extends State<TaskListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    List<StudentTask> tasks = widget.taskService.taskList(null);
+    List<StudentTask> tasks = widget.taskService.taskList(selectedStatus);
 
     return Scaffold(
       appBar: AppBar(title: const Text('My Tasks')),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Add task',
-        onPressed: openAddForm,
+        onPressed: () {
+          openForm(null);
+        },
         child: const Icon(Icons.add),
       ),
       body: Column(
@@ -80,18 +84,30 @@ class TaskListScreenState extends State<TaskListScreen> {
               children: [
                 ChoiceChip(
                   label: const Text('All'),
-                  selected: true,
-                  onSelected: (bool value) {},
+                  selected: selectedStatus == null,
+                  onSelected: (bool value) {
+                    setState(() {
+                      selectedStatus = null;
+                    });
+                  },
                 ),
                 ChoiceChip(
                   label: const Text('Pending'),
-                  selected: false,
-                  onSelected: (bool value) {},
+                  selected: selectedStatus == TaskStatus.pending,
+                  onSelected: (bool value) {
+                    setState(() {
+                      selectedStatus = TaskStatus.pending;
+                    });
+                  },
                 ),
                 ChoiceChip(
                   label: const Text('Completed'),
-                  selected: false,
-                  onSelected: (bool value) {},
+                  selected: selectedStatus == TaskStatus.completed,
+                  onSelected: (bool value) {
+                    setState(() {
+                      selectedStatus = TaskStatus.completed;
+                    });
+                  },
                 ),
               ],
             ),
@@ -118,9 +134,16 @@ class TaskListScreenState extends State<TaskListScreen> {
     }
 
     return ListTile(
+      onTap: () {
+        openForm(task);
+      },
       leading: Checkbox(
         value: task.status == TaskStatus.completed,
-        onChanged: (bool? value) {},
+        onChanged: (bool? value) {
+          setState(() {
+            widget.taskService.toggleTask(task.id, DateTime.now());
+          });
+        },
       ),
       title: Text(task.title),
       subtitle: Column(

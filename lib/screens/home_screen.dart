@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../service/task_service.dart';
+import 'focus_plan_screen.dart';
 import 'task_lists_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -19,23 +20,32 @@ class HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Widget screen = TaskListScreen(taskService: widget.taskService);
-    if (selectedTab == 1) {
-      screen = const Center(child: Text('Focus screen coming soon'));
-    }
-
     return Scaffold(
-      body: screen,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selectedTab,
-        onDestinationSelected: (int index) {
+      body: IndexedStack(
+        index: selectedTab,
+        children: [
+          TaskListScreen(taskService: widget.taskService),
+          FocusPlanScreen(
+            taskService: widget.taskService,
+            onFinished: () {
+              setState(() {
+                selectedTab = 0;
+              });
+            },
+          ),
+        ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: selectedTab,
+        selectedItemColor: Theme.of(context).colorScheme.primary,
+        onTap: (int index) {
           setState(() {
             selectedTab = index;
           });
         },
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.checklist), label: 'Tasks'),
-          NavigationDestination(icon: Icon(Icons.timer), label: 'Focus'),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.checklist), label: 'Tasks'),
+          BottomNavigationBarItem(icon: Icon(Icons.timer), label: 'Focus'),
         ],
       ),
     );
