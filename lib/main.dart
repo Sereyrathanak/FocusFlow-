@@ -28,6 +28,12 @@ class FocusFlowApp extends StatelessWidget {
     return MaterialApp(
       title: 'FocusFlow',
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFFFD60A),
+          primary: Colors.black,
+        ),
+      ),
       home: HomeScreen(taskService: taskService),
     );
   }

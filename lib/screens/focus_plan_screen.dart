@@ -126,6 +126,10 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
   Widget buildPlanRow(StudentTask task) {
     return Card(
       color: Colors.white,
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(color: Colors.black),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: ListTile(
         title: Text(task.title),
         subtitle: Text('${task.courseName} - ${task.estimatedMinutes} min'),

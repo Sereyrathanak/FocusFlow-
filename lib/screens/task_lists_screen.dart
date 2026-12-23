@@ -127,16 +127,30 @@ class TaskListScreenState extends State<TaskListScreen> {
             ),
           ),
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
-              itemCount: tasks.length,
-              itemBuilder: (context, index) {
-                return buildTaskRow(tasks[index]);
-              },
-            ),
+            child: buildTaskList(tasks),
           ),
         ],
       ),
+    );
+  }
+
+  Widget buildTaskList(List<StudentTask> tasks) {
+    if (tasks.isEmpty) {
+      String emptyText = 'No tasks yet. Tap + to add one.';
+      if (selectedStatus == TaskStatus.pending) {
+        emptyText = 'No pending tasks';
+      } else if (selectedStatus == TaskStatus.completed) {
+        emptyText = 'No completed tasks';
+      }
+      return Center(child: Text(emptyText));
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
+      itemCount: tasks.length,
+      itemBuilder: (context, index) {
+        return buildTaskRow(tasks[index]);
+      },
     );
   }
 
@@ -151,6 +165,10 @@ class TaskListScreenState extends State<TaskListScreen> {
 
     return Card(
       color: Colors.white,
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(color: Colors.black),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: ListTile(
         onTap: () {
           openForm(task);
