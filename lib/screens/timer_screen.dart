@@ -111,12 +111,14 @@ class TimerScreenState extends State<TimerScreen> {
           content: Text(message),
           actions: [
             TextButton(
+              style: TextButton.styleFrom(foregroundColor: Colors.black),
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
               child: const Text('No'),
             ),
             TextButton(
+              style: TextButton.styleFrom(foregroundColor: Colors.black),
               onPressed: () {
                 Navigator.pop(dialogContext, true);
               },
@@ -160,7 +162,11 @@ class TimerScreenState extends State<TimerScreen> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Focus')),
+        backgroundColor: const Color(0xFFFFF6EA),
+        appBar: AppBar(
+          title: const Text('Focus'),
+          backgroundColor: const Color(0xFFFFD60A),
+        ),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -170,16 +176,24 @@ class TimerScreenState extends State<TimerScreen> {
               const SizedBox(height: 16),
               Text(
                 formatTime(secondsLeft),
-                style: const TextStyle(fontSize: 64),
+                style: const TextStyle(
+                  fontSize: 64,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 16),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFFFD60A),
+                  foregroundColor: Colors.black,
+                ),
                 onPressed: () {
                   pauseOrResume(isPaused);
                 },
                 child: Text(pauseText),
               ),
               TextButton(
+                style: TextButton.styleFrom(foregroundColor: Colors.black),
                 onPressed: () {
                   finish('Focus stopped');
                 },
