@@ -38,12 +38,14 @@ class TaskListScreenState extends State<TaskListScreen> {
           content: Text(task.title),
           actions: [
             TextButton(
+              style: TextButton.styleFrom(foregroundColor: Colors.black),
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
               child: const Text('Cancel'),
             ),
             TextButton(
+              style: TextButton.styleFrom(foregroundColor: Colors.black),
               onPressed: () {
                 Navigator.pop(dialogContext, true);
               },
@@ -66,8 +68,14 @@ class TaskListScreenState extends State<TaskListScreen> {
     List<StudentTask> tasks = widget.taskService.taskList(selectedStatus);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My Tasks')),
+      backgroundColor: const Color(0xFFFFF6EA),
+      appBar: AppBar(
+        title: const Text('My Tasks'),
+        backgroundColor: const Color(0xFFFFD60A),
+      ),
       floatingActionButton: FloatingActionButton(
+        backgroundColor: const Color(0xFFFFD60A),
+        foregroundColor: Colors.black,
         tooltip: 'Add task',
         onPressed: () {
           openForm(null);
@@ -78,12 +86,14 @@ class TaskListScreenState extends State<TaskListScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Wrap(
               spacing: 8,
               children: [
                 ChoiceChip(
                   label: const Text('All'),
+                  selectedColor: const Color(0xFFFFD60A),
+                  backgroundColor: Colors.white,
                   selected: selectedStatus == null,
                   onSelected: (bool value) {
                     setState(() {
@@ -93,6 +103,8 @@ class TaskListScreenState extends State<TaskListScreen> {
                 ),
                 ChoiceChip(
                   label: const Text('Pending'),
+                  selectedColor: const Color(0xFFFFD60A),
+                  backgroundColor: Colors.white,
                   selected: selectedStatus == TaskStatus.pending,
                   onSelected: (bool value) {
                     setState(() {
@@ -102,6 +114,8 @@ class TaskListScreenState extends State<TaskListScreen> {
                 ),
                 ChoiceChip(
                   label: const Text('Completed'),
+                  selectedColor: const Color(0xFFFFD60A),
+                  backgroundColor: Colors.white,
                   selected: selectedStatus == TaskStatus.completed,
                   onSelected: (bool value) {
                     setState(() {
@@ -129,36 +143,43 @@ class TaskListScreenState extends State<TaskListScreen> {
   Widget buildTaskRow(StudentTask task) {
     DateTime deadline = task.deadline;
     String dueText = 'Due ${deadline.day}/${deadline.month}/${deadline.year}';
+    Color dueColor = const Color(0xFF5A5148);
     if (widget.taskService.isOverdue(task, DateTime.now())) {
       dueText = 'Overdue: ${deadline.day}/${deadline.month}/${deadline.year}';
+      dueColor = const Color(0xFFB3262D);
     }
 
-    return ListTile(
-      onTap: () {
-        openForm(task);
-      },
-      leading: Checkbox(
-        value: task.status == TaskStatus.completed,
-        onChanged: (bool? value) {
-          setState(() {
-            widget.taskService.toggleTask(task.id, DateTime.now());
-          });
+    return Card(
+      color: Colors.white,
+      child: ListTile(
+        onTap: () {
+          openForm(task);
         },
-      ),
-      title: Text(task.title),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('${task.courseName} - ${task.estimatedMinutes} min'),
-          Text(dueText),
-        ],
-      ),
-      trailing: IconButton(
-        tooltip: 'Delete task',
-        icon: const Icon(Icons.delete),
-        onPressed: () {
-          confirmDelete(task);
-        },
+        leading: Checkbox(
+          activeColor: const Color(0xFFFFD60A),
+          checkColor: Colors.black,
+          value: task.status == TaskStatus.completed,
+          onChanged: (bool? value) {
+            setState(() {
+              widget.taskService.toggleTask(task.id, DateTime.now());
+            });
+          },
+        ),
+        title: Text(task.title),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${task.courseName} - ${task.estimatedMinutes} min'),
+            Text(dueText, style: TextStyle(color: dueColor)),
+          ],
+        ),
+        trailing: IconButton(
+          tooltip: 'Delete task',
+          icon: const Icon(Icons.delete),
+          onPressed: () {
+            confirmDelete(task);
+          },
+        ),
       ),
     );
   }

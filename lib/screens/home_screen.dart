@@ -37,7 +37,8 @@ class HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedTab,
-        selectedItemColor: Theme.of(context).colorScheme.primary,
+        backgroundColor: Colors.white,
+        selectedItemColor: Colors.black,
         onTap: (int index) {
           setState(() {
             selectedTab = index;
