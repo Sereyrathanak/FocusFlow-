@@ -125,7 +125,11 @@ class TaskFormScreenState extends State<TaskFormScreen> {
     }
 
     List<Widget> deadlineWidgets = [
-      ElevatedButton(
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.black,
+        ),
         onPressed: pickDeadline,
         child: Text(deadlineText),
       ),
@@ -145,7 +149,11 @@ class TaskFormScreenState extends State<TaskFormScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(screenTitle)),
+      backgroundColor: const Color(0xFFFFF6EA),
+      appBar: AppBar(
+        title: Text(screenTitle),
+        backgroundColor: const Color(0xFFFFD60A),
+      ),
       body: Form(
         key: formKey,
         child: ListView(
@@ -153,13 +161,23 @@ class TaskFormScreenState extends State<TaskFormScreen> {
           children: [
             TextFormField(
               controller: titleController,
-              decoration: const InputDecoration(labelText: 'Task title'),
+              decoration: const InputDecoration(
+                labelText: 'Task title',
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(),
+              ),
               validator: checkTitle,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: courseController,
-              decoration: const InputDecoration(labelText: 'Course name'),
+              decoration: const InputDecoration(
+                labelText: 'Course name',
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(),
+              ),
               validator: checkCourse,
             ),
             const SizedBox(height: 16),
@@ -170,16 +188,23 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               decoration: const InputDecoration(
                 labelText: 'Estimated time (minutes)',
                 helperText: '5 to 240 minutes',
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(),
               ),
               validator: checkMinutes,
             ),
             const SizedBox(height: 16),
             Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: deadlineWidgets,
             ),
             const SizedBox(height: 16),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFFD60A),
+                foregroundColor: Colors.black,
+              ),
               onPressed: save,
               child: const Text('Save'),
             ),
