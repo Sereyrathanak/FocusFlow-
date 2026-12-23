@@ -142,10 +142,12 @@ class TimerScreenState extends State<TimerScreen> {
   @override
   Widget build(BuildContext context) {
     int secondsLeft = 0;
+    double progress = 0;
     bool isPaused = false;
     FocusSession? session = widget.focusService.activeSession;
     if (session != null) {
       secondsLeft = widget.focusService.remainingSeconds(session);
+      progress = session.elapsedSeconds / session.plannedSeconds;
       isPaused = session.status == SessionStatus.paused;
     }
 
@@ -174,6 +176,7 @@ class TimerScreenState extends State<TimerScreen> {
               Text(widget.task.title, style: const TextStyle(fontSize: 20)),
               Text(widget.task.courseName),
               const SizedBox(height: 16),
+              
               Text(
                 formatTime(secondsLeft),
                 style: const TextStyle(
@@ -182,6 +185,18 @@ class TimerScreenState extends State<TimerScreen> {
                 ),
               ),
               const SizedBox(height: 16),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 28),
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 16,
+                  color: const Color(0xFFF2545B),
+                  backgroundColor: Colors.black12,
+                ),
+              ),
+              const SizedBox(height: 16),
+
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFFD60A),
@@ -192,6 +207,7 @@ class TimerScreenState extends State<TimerScreen> {
                 },
                 child: Text(pauseText),
               ),
+
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
                 onPressed: () {

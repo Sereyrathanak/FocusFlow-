@@ -102,13 +102,27 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
       return const Center(child: Text('No tasks fit in this time'));
     }
 
+    double planProgress = plan.totalMinutes / plan.availableMinutes;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.all(16),
-          child: Text(
-              'Planned: ${plan.totalMinutes} of ${plan.availableMinutes} min'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                  'Planned: ${plan.totalMinutes} of ${plan.availableMinutes} min'),
+              const SizedBox(height: 8),
+              LinearProgressIndicator(
+                value: planProgress,
+                minHeight: 12,
+                color: const Color(0xFF7CC9DF),
+                backgroundColor: Colors.black12,
+              ),
+            ],
+          ),
         ),
         Expanded(
           child: ListView.builder(

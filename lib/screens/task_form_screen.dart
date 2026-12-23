@@ -134,6 +134,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
         child: Text(deadlineText),
       ),
     ];
+    
     if (deadlineError != null) {
       deadlineWidgets.add(
         Text(
@@ -170,6 +171,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               validator: checkTitle,
             ),
             const SizedBox(height: 16),
+
             TextFormField(
               controller: courseController,
               decoration: const InputDecoration(
@@ -181,6 +183,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               validator: checkCourse,
             ),
             const SizedBox(height: 16),
+
             TextFormField(
               controller: minutesController,
               keyboardType: TextInputType.number,
@@ -195,11 +198,13 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               validator: checkMinutes,
             ),
             const SizedBox(height: 16),
+
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: deadlineWidgets,
             ),
             const SizedBox(height: 16),
+
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFFFD60A),
