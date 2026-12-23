@@ -5,6 +5,7 @@ import '../model/student_task.dart';
 import '../service/focus_service.dart';
 import '../service/recommendation_service.dart';
 import '../service/task_service.dart';
+import '../widgets/hard_shadow.dart';
 import 'timer_screen.dart';
 
 class FocusPlanScreen extends StatefulWidget {
@@ -115,11 +116,18 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
               Text(
                   'Planned: ${plan.totalMinutes} of ${plan.availableMinutes} min'),
               const SizedBox(height: 8),
-              LinearProgressIndicator(
-                value: planProgress,
-                minHeight: 12,
-                color: const Color(0xFF7CC9DF),
-                backgroundColor: Colors.black12,
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.black, width: 1.5),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: LinearProgressIndicator(
+                  value: planProgress,
+                  minHeight: 12,
+                  borderRadius: BorderRadius.circular(20),
+                  color: const Color(0xFF7CC9DF),
+                  backgroundColor: Colors.white,
+                ),
               ),
             ],
           ),
@@ -138,36 +146,57 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
   }
 
   Widget buildPlanRow(StudentTask task) {
-    return Card(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        side: const BorderSide(color: Colors.black),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: ListTile(
-        title: Text(task.title),
-        subtitle: Text('${task.courseName} - ${task.estimatedMinutes} min'),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: Colors.black),
-              onPressed: () {
-                skipTask(task);
-              },
-              child: const Text('Skip'),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: HardShadow(
+        radius: 18,
+        child: Card(
+          margin: EdgeInsets.zero,
+          elevation: 0,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Colors.black, width: 1.5),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: ListTile(
+            title: Text(task.title),
+            subtitle: Text('${task.courseName} - ${task.estimatedMinutes} min'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.black,
+                    side: const BorderSide(color: Colors.black, width: 1.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () {
+                    skipTask(task);
+                  },
+                  child: const Text('Skip'),
+                ),
+                const SizedBox(width: 8),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFFD60A),
+                    foregroundColor: Colors.black,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    side: const BorderSide(color: Colors.black, width: 1.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () {
+                    startFocus(task);
+                  },
+                  child: const Text('Start'),
+                ),
+              ],
             ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFFD60A),
-                foregroundColor: Colors.black,
-              ),
-              onPressed: () {
-                startFocus(task);
-              },
-              child: const Text('Start'),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../model/student_task.dart';
 import '../service/task_service.dart';
+import '../widgets/hard_shadow.dart';
 
 class TaskFormScreen extends StatefulWidget {
   final TaskService taskService;
@@ -129,6 +130,10 @@ class TaskFormScreenState extends State<TaskFormScreen> {
         style: OutlinedButton.styleFrom(
           backgroundColor: Colors.white,
           foregroundColor: Colors.black,
+          side: const BorderSide(color: Colors.black, width: 1.5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
         onPressed: pickDeadline,
         child: Text(deadlineText),
@@ -205,13 +210,22 @@ class TaskFormScreenState extends State<TaskFormScreen> {
             ),
             const SizedBox(height: 16),
 
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFFD60A),
-                foregroundColor: Colors.black,
+            HardShadow(
+              radius: 14,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFFFD60A),
+                  foregroundColor: Colors.black,
+                  elevation: 0,
+                  minimumSize: const Size(200, 52),
+                  side: const BorderSide(color: Colors.black, width: 1.5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                onPressed: save,
+                child: const Text('Save'),
               ),
-              onPressed: save,
-              child: const Text('Save'),
             ),
           ],
         ),

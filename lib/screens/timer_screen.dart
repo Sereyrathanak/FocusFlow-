@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../model/focus_session.dart';
 import '../model/student_task.dart';
 import '../service/focus_service.dart';
+import '../widgets/hard_shadow.dart';
 
 class TimerScreen extends StatefulWidget {
   final FocusService focusService;
@@ -173,6 +174,11 @@ class TimerScreenState extends State<TimerScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              TickerMode(
+                enabled: !isPaused,
+                child: Image.asset('assets/images/focus.gif', width: 200),
+              ),
+              const SizedBox(height: 16),
               Text(widget.task.title, style: const TextStyle(fontSize: 20)),
               Text(widget.task.courseName),
               const SizedBox(height: 16),
@@ -188,25 +194,42 @@ class TimerScreenState extends State<TimerScreen> {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 28),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 16,
-                  color: const Color(0xFFF2545B),
-                  backgroundColor: Colors.black12,
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.black, width: 1.5),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 16,
+                    borderRadius: BorderRadius.circular(20),
+                    color: const Color(0xFFF2545B),
+                    backgroundColor: Colors.white,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
 
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFFD60A),
-                  foregroundColor: Colors.black,
+              HardShadow(
+                radius: 14,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFFD60A),
+                    foregroundColor: Colors.black,
+                    elevation: 0,
+                    minimumSize: const Size(200, 52),
+                    side: const BorderSide(color: Colors.black, width: 1.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  onPressed: () {
+                    pauseOrResume(isPaused);
+                  },
+                  child: Text(pauseText),
                 ),
-                onPressed: () {
-                  pauseOrResume(isPaused);
-                },
-                child: Text(pauseText),
               ),
+              const SizedBox(height: 8),
 
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),

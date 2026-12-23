@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../model/student_task.dart';
 import '../service/task_service.dart';
+import '../widgets/hard_shadow.dart';
 import 'task_form_screen.dart';
 
 class TaskListScreen extends StatefulWidget {
@@ -73,14 +74,21 @@ class TaskListScreenState extends State<TaskListScreen> {
         title: const Text('My Tasks'),
         backgroundColor: const Color(0xFFFFD60A),
       ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFFFFD60A),
-        foregroundColor: Colors.black,
-        tooltip: 'Add task',
-        onPressed: () {
-          openForm(null);
-        },
-        child: const Icon(Icons.add),
+      floatingActionButton: HardShadow(
+        radius: 28,
+        child: FloatingActionButton(
+          backgroundColor: const Color(0xFFFFD60A),
+          foregroundColor: Colors.black,
+          elevation: 0,
+          shape: const CircleBorder(
+            side: BorderSide(color: Colors.black, width: 1.5),
+          ),
+          tooltip: 'Add task',
+          onPressed: () {
+            openForm(null);
+          },
+          child: const Icon(Icons.add),
+        ),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,40 +171,48 @@ class TaskListScreenState extends State<TaskListScreen> {
       dueColor = const Color(0xFFB3262D);
     }
 
-    return Card(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        side: const BorderSide(color: Colors.black),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: ListTile(
-        onTap: () {
-          openForm(task);
-        },
-        leading: Checkbox(
-          activeColor: const Color(0xFFFFD60A),
-          checkColor: Colors.black,
-          value: task.status == TaskStatus.completed,
-          onChanged: (bool? value) {
-            setState(() {
-              widget.taskService.toggleTask(task.id, DateTime.now());
-            });
-          },
-        ),
-        title: Text(task.title),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('${task.courseName} - ${task.estimatedMinutes} min'),
-            Text(dueText, style: TextStyle(color: dueColor)),
-          ],
-        ),
-        trailing: IconButton(
-          tooltip: 'Delete task',
-          icon: const Icon(Icons.delete),
-          onPressed: () {
-            confirmDelete(task);
-          },
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: HardShadow(
+        radius: 18,
+        child: Card(
+          margin: EdgeInsets.zero,
+          elevation: 0,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Colors.black, width: 1.5),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: ListTile(
+            onTap: () {
+              openForm(task);
+            },
+            leading: Checkbox(
+              activeColor: const Color(0xFFFFD60A),
+              checkColor: Colors.black,
+              value: task.status == TaskStatus.completed,
+              onChanged: (bool? value) {
+                setState(() {
+                  widget.taskService.toggleTask(task.id, DateTime.now());
+                });
+              },
+            ),
+            title: Text(task.title),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('${task.courseName} - ${task.estimatedMinutes} min'),
+                Text(dueText, style: TextStyle(color: dueColor)),
+              ],
+            ),
+            trailing: IconButton(
+              tooltip: 'Delete task',
+              icon: const Icon(Icons.delete),
+              onPressed: () {
+                confirmDelete(task);
+              },
+            ),
+          ),
         ),
       ),
     );
