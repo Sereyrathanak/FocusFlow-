@@ -61,6 +61,8 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
       chips.add(
         ChoiceChip(
           label: Text('$minutes min'),
+          selectedColor: const Color(0xFFFFD60A),
+          backgroundColor: Colors.white,
           selected: selectedMinutes == minutes,
           onSelected: (bool value) {
             pickTime(minutes);
@@ -70,12 +72,16 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Plan for My Time')),
+      backgroundColor: const Color(0xFFFFF6EA),
+      appBar: AppBar(
+        title: const Text('Plan for My Time'),
+        backgroundColor: const Color(0xFFFFD60A),
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
             child: Wrap(spacing: 8, children: chips),
           ),
           Expanded(child: buildPlan()),
@@ -106,6 +112,7 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
         ),
         Expanded(
           child: ListView.builder(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: plan.tasks.length,
             itemBuilder: (context, index) {
               return buildPlanRow(plan.tasks[index]);
@@ -117,25 +124,33 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
   }
 
   Widget buildPlanRow(StudentTask task) {
-    return ListTile(
-      title: Text(task.title),
-      subtitle: Text('${task.courseName} - ${task.estimatedMinutes} min'),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextButton(
-            onPressed: () {
-              skipTask(task);
-            },
-            child: const Text('Skip'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              startFocus(task);
-            },
-            child: const Text('Start'),
-          ),
-        ],
+    return Card(
+      color: Colors.white,
+      child: ListTile(
+        title: Text(task.title),
+        subtitle: Text('${task.courseName} - ${task.estimatedMinutes} min'),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: Colors.black),
+              onPressed: () {
+                skipTask(task);
+              },
+              child: const Text('Skip'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFFD60A),
+                foregroundColor: Colors.black,
+              ),
+              onPressed: () {
+                startFocus(task);
+              },
+              child: const Text('Start'),
+            ),
+          ],
+        ),
       ),
     );
   }
