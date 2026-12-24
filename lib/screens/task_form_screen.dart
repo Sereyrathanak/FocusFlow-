@@ -158,7 +158,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
       backgroundColor: const Color(0xFFFFF6EA),
       appBar: AppBar(
         title: Text(screenTitle),
-        backgroundColor: const Color(0xFFFFD60A),
       ),
       body: Form(
         key: formKey,

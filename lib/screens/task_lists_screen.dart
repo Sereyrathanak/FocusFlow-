@@ -35,22 +35,55 @@ class TaskListScreenState extends State<TaskListScreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Delete task?'),
+          backgroundColor: const Color(0xFFFFF6EA),
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Colors.black, width: 1.5),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          title: const Text(
+            'Delete task?',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
           content: Text(task.title),
           actions: [
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: Colors.black),
-              onPressed: () {
-                Navigator.pop(dialogContext, false);
-              },
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: Colors.black),
-              onPressed: () {
-                Navigator.pop(dialogContext, true);
-              },
-              child: const Text('Delete'),
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black,
+                      minimumSize: const Size(0, 48),
+                      side: const BorderSide(color: Colors.black, width: 1.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(dialogContext, false);
+                    },
+                    child: const Text('Cancel'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: const Color(0xFFFF9A9E),
+                      foregroundColor: Colors.black,
+                      minimumSize: const Size(0, 48),
+                      side: const BorderSide(color: Colors.black, width: 1.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(dialogContext, true);
+                    },
+                    child: const Text('Delete'),
+                  ),
+                ),
+              ],
             ),
           ],
         );
@@ -67,12 +100,27 @@ class TaskListScreenState extends State<TaskListScreen> {
   @override
   Widget build(BuildContext context) {
     List<StudentTask> tasks = widget.taskService.taskList(selectedStatus);
+    int leftCount = widget.taskService.taskList(TaskStatus.pending).length;
 
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6EA),
       appBar: AppBar(
         title: const Text('My Tasks'),
-        backgroundColor: const Color(0xFFFFD60A),
+        actions: [
+          Container(
+            margin: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF7CC9DF),
+              border: Border.all(color: Colors.black, width: 1.5),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              '$leftCount left',
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
       ),
       floatingActionButton: HardShadow(
         radius: 28,
@@ -87,14 +135,14 @@ class TaskListScreenState extends State<TaskListScreen> {
           onPressed: () {
             openForm(null);
           },
-          child: const Icon(Icons.add),
+          child: const Icon(Icons.add, size: 32),
         ),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Wrap(
               spacing: 8,
               children: [
@@ -165,10 +213,31 @@ class TaskListScreenState extends State<TaskListScreen> {
   Widget buildTaskRow(StudentTask task) {
     DateTime deadline = task.deadline;
     String dueText = 'Due ${deadline.day}/${deadline.month}/${deadline.year}';
-    Color dueColor = const Color(0xFF5A5148);
+    Widget dueLabel = Text(
+      dueText,
+      style: const TextStyle(
+        color: Colors.black,
+        fontWeight: FontWeight.w600,
+      ),
+    );
     if (widget.taskService.isOverdue(task, DateTime.now())) {
       dueText = 'Overdue: ${deadline.day}/${deadline.month}/${deadline.year}';
-      dueColor = const Color(0xFFB3262D);
+      dueLabel = Container(
+        margin: const EdgeInsets.only(top: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFF9A9E),
+          border: Border.all(color: Colors.black, width: 1.5),
+          borderRadius: BorderRadius.circular(20),          
+        ),
+        child: Text(
+          dueText,
+          style: const TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      );
     }
 
     return Padding(
@@ -184,12 +253,18 @@ class TaskListScreenState extends State<TaskListScreen> {
             borderRadius: BorderRadius.circular(18),
           ),
           child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+            horizontalTitleGap: 4,
             onTap: () {
               openForm(task);
             },
             leading: Checkbox(
               activeColor: const Color(0xFFFFD60A),
               checkColor: Colors.black,
+              side: const BorderSide(color: Colors.black, width: 2),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(5),
+              ),
               value: task.status == TaskStatus.completed,
               onChanged: (bool? value) {
                 setState(() {
@@ -197,17 +272,20 @@ class TaskListScreenState extends State<TaskListScreen> {
                 });
               },
             ),
-            title: Text(task.title),
+            title: Text(
+              task.title,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${task.courseName} - ${task.estimatedMinutes} min'),
-                Text(dueText, style: TextStyle(color: dueColor)),
+                dueLabel,
               ],
             ),
             trailing: IconButton(
               tooltip: 'Delete task',
-              icon: const Icon(Icons.delete),
+              icon: const Icon(Icons.delete_outline, color: Colors.black),
               onPressed: () {
                 confirmDelete(task);
               },

@@ -108,22 +108,55 @@ class TimerScreenState extends State<TimerScreen> {
       barrierDismissible: false,
       builder: (dialogContext) {
         return AlertDialog(
-          title: Text(title),
+          backgroundColor: const Color(0xFFFFF6EA),
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Colors.black, width: 1.5),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          title: Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
           content: Text(message),
           actions: [
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: Colors.black),
-              onPressed: () {
-                Navigator.pop(dialogContext, false);
-              },
-              child: const Text('No'),
-            ),
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: Colors.black),
-              onPressed: () {
-                Navigator.pop(dialogContext, true);
-              },
-              child: const Text('Yes'),
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black,
+                      minimumSize: const Size(0, 48),
+                      side: const BorderSide(color: Colors.black, width: 1.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(dialogContext, false);
+                    },
+                    child: const Text('No'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: const Color(0xFFFFD60A),
+                      foregroundColor: Colors.black,
+                      minimumSize: const Size(0, 48),
+                      side: const BorderSide(color: Colors.black, width: 1.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(dialogContext, true);
+                    },
+                    child: const Text('Yes'),
+                  ),
+                ),
+              ],
             ),
           ],
         );
@@ -168,7 +201,6 @@ class TimerScreenState extends State<TimerScreen> {
         backgroundColor: const Color(0xFFFFF6EA),
         appBar: AppBar(
           title: const Text('Focus'),
-          backgroundColor: const Color(0xFFFFD60A),
         ),
         body: Center(
           child: Column(
@@ -188,6 +220,7 @@ class TimerScreenState extends State<TimerScreen> {
                 style: const TextStyle(
                   fontSize: 64,
                   fontWeight: FontWeight.bold,
+                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
               ),
               const SizedBox(height: 16),

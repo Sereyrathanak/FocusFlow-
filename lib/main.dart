@@ -29,9 +29,30 @@ class FocusFlowApp extends StatelessWidget {
       title: 'FocusFlow',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        fontFamily: 'Jost',
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFFFFD60A),
           primary: Colors.black,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFFFF6EA),
+          scrolledUnderElevation: 0,
+          titleTextStyle: TextStyle(
+            color: Colors.black,
+            fontFamily: 'Jost',
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        chipTheme: const ChipThemeData(
+          showCheckmark: false,
+          shape: StadiumBorder(),
+          side: BorderSide(color: Colors.black, width: 1.5),
+          labelStyle: TextStyle(
+            color: Colors.black,
+            fontFamily: 'Jost',
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       home: HomeScreen(taskService: taskService),

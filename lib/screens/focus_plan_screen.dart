@@ -76,13 +76,12 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
       backgroundColor: const Color(0xFFFFF6EA),
       appBar: AppBar(
         title: const Text('Plan for My Time'),
-        backgroundColor: const Color(0xFFFFD60A),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: Wrap(spacing: 8, children: chips),
           ),
           Expanded(child: buildPlan()),
@@ -159,7 +158,10 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
             borderRadius: BorderRadius.circular(18),
           ),
           child: ListTile(
-            title: Text(task.title),
+            title: Text(
+              task.title,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
             subtitle: Text('${task.courseName} - ${task.estimatedMinutes} min'),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
