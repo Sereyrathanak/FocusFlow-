@@ -42,13 +42,22 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
   }
 
   Future<void> startFocus(StudentTask task) async {
+    int? minutes = selectedMinutes;
+    if (minutes == null) {
+      return;
+    }
+
     FocusService focusService = FocusService(widget.taskService);
     focusService.startSession(task.id);
 
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (context) {
-        return TimerScreen(focusService: focusService, task: task);
+        return TimerScreen(
+          focusService: focusService,
+          task: task,
+          selectedMinutes: minutes,
+        );
       }),
     );
 

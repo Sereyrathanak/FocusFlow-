@@ -59,6 +59,8 @@ flutter:
 
   assets:
     - assets/images/focus.gif
+    - assets/images/bear.gif
+    - assets/images/chicken.gif
 
   fonts:
     - family: Jost

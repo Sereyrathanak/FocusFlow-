@@ -10,8 +10,14 @@ import '../widgets/hard_shadow.dart';
 class TimerScreen extends StatefulWidget {
   final FocusService focusService;
   final StudentTask task;
+  final int selectedMinutes;
 
-  const TimerScreen({super.key, required this.focusService, required this.task});
+  const TimerScreen({
+    super.key,
+    required this.focusService,
+    required this.task,
+    required this.selectedMinutes,
+  });
 
   @override
   State<TimerScreen> createState() {
@@ -185,6 +191,13 @@ class TimerScreenState extends State<TimerScreen> {
       isPaused = session.status == SessionStatus.paused;
     }
 
+    String gifPath = 'assets/images/focus.gif';
+    if (widget.selectedMinutes <= 30) {
+      gifPath = 'assets/images/bear.gif';
+    } else if (widget.selectedMinutes == 60) {
+      gifPath = 'assets/images/chicken.gif';
+    }
+
     String pauseText = 'Pause';
     if (isPaused) {
       pauseText = 'Resume';
@@ -208,7 +221,7 @@ class TimerScreenState extends State<TimerScreen> {
             children: [
               TickerMode(
                 enabled: !isPaused,
-                child: Image.asset('assets/images/focus.gif', width: 200),
+                child: Image.asset(gifPath, width: 200),
               ),
               const SizedBox(height: 16),
               Text(widget.task.title, style: const TextStyle(fontSize: 20)),
