@@ -203,6 +203,19 @@ class TimerScreenState extends State<TimerScreen> {
       pauseText = 'Resume';
     }
 
+    Widget descriptionLabel = const SizedBox();
+    if (widget.task.description.isNotEmpty) {
+      descriptionLabel = Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 28),
+        child: Text(
+          widget.task.description,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      );
+    }
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (bool didPop, Object? result) {
@@ -226,6 +239,7 @@ class TimerScreenState extends State<TimerScreen> {
               const SizedBox(height: 16),
               Text(widget.task.title, style: const TextStyle(fontSize: 20)),
               Text(widget.task.courseName),
+              descriptionLabel,
               const SizedBox(height: 16),
               
               Text(

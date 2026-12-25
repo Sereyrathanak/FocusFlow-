@@ -65,6 +65,16 @@ void main() {
     expect(task.estimatedMinutes, 60);
   });
 
+  test('saves and edits description', () {
+    TaskService service = TaskService();
+    StudentTask task =
+        service.createTask('Quiz', 'Math', now, 30, ' Read chapter 3 ');
+    expect(task.description, 'Read chapter 3');
+
+    service.editTask(task.id, 'Quiz', 'Math', now, 30, 'Read chapter 4');
+    expect(task.description, 'Read chapter 4');
+  });
+
   test('wrong edit changes nothing', () {
     TaskService service = TaskService();
     StudentTask task = service.createTask('Quiz', 'Math', now, 30);

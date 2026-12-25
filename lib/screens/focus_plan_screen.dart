@@ -154,6 +154,20 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
   }
 
   Widget buildPlanRow(StudentTask task) {
+    List<Widget> subtitleWidgets = [
+      Text('${task.courseName} - ${task.estimatedMinutes} min'),
+    ];
+    
+    if (task.description.isNotEmpty) {
+      subtitleWidgets.add(
+        Text(
+          task.description,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      );
+    }
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: HardShadow(
@@ -171,7 +185,10 @@ class FocusPlanScreenState extends State<FocusPlanScreen> {
               task.title,
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
-            subtitle: Text('${task.courseName} - ${task.estimatedMinutes} min'),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: subtitleWidgets,
+            ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

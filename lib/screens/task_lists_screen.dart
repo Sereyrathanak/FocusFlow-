@@ -240,6 +240,21 @@ class TaskListScreenState extends State<TaskListScreen> {
       );
     }
 
+    List<Widget> subtitleWidgets = [
+      Text('${task.courseName} - ${task.estimatedMinutes} min'),
+    ];
+    
+    if (task.description.isNotEmpty) {
+      subtitleWidgets.add(
+        Text(
+          task.description,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      );
+    }
+    subtitleWidgets.add(dueLabel);
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: HardShadow(
@@ -278,10 +293,7 @@ class TaskListScreenState extends State<TaskListScreen> {
             ),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('${task.courseName} - ${task.estimatedMinutes} min'),
-                dueLabel,
-              ],
+              children: subtitleWidgets,
             ),
             trailing: IconButton(
               tooltip: 'Delete task',

@@ -21,6 +21,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController titleController = TextEditingController();
   final TextEditingController courseController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
   final TextEditingController minutesController = TextEditingController();
   DateTime? deadline;
   String? deadlineError;
@@ -32,6 +33,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
     if (task != null) {
       titleController.text = task.title;
       courseController.text = task.courseName;
+      descriptionController.text = task.description;
       minutesController.text = task.estimatedMinutes.toString();
       deadline = task.deadline;
     }
@@ -41,6 +43,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
   void dispose() {
     titleController.dispose();
     courseController.dispose();
+    descriptionController.dispose();
     minutesController.dispose();
     super.dispose();
   }
@@ -103,6 +106,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
           courseController.text,
           pickedDeadline,
           int.parse(minutesController.text),
+          descriptionController.text,
         );
       } else {
         widget.taskService.editTask(
@@ -111,6 +115,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
           courseController.text,
           pickedDeadline,
           int.parse(minutesController.text),
+          descriptionController.text,
         );
       }
       Navigator.pop(context);
@@ -185,6 +190,18 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                 border: OutlineInputBorder(),
               ),
               validator: checkCourse,
+            ),
+            const SizedBox(height: 16),
+
+            TextFormField(
+              controller: descriptionController,
+              maxLines: 3,
+              decoration: const InputDecoration(
+                labelText: 'Description (optional)',
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 16),
 

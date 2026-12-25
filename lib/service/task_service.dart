@@ -6,13 +6,15 @@ class TaskService {
   int nextId = 1;
 
   StudentTask createTask(
-      String title, String courseName, DateTime deadline, int estimatedMinutes) {
+      String title, String courseName, DateTime deadline, int estimatedMinutes,
+      [String description = '']) {
     checkTask(title, courseName, estimatedMinutes);
 
     StudentTask task = StudentTask(
       id: 'task-$nextId',
       title: title.trim(),
       courseName: courseName.trim(),
+      description: description.trim(),
       deadline: deadline,
       estimatedMinutes: estimatedMinutes,
     );
@@ -22,7 +24,7 @@ class TaskService {
   }
 
   void editTask(String id, String title, String courseName, DateTime deadline,
-      int estimatedMinutes) {
+      int estimatedMinutes, [String description = '']) {
     StudentTask? task = findById(id);
     if (task == null) {
       throw ArgumentError('Task not found');
@@ -32,6 +34,7 @@ class TaskService {
 
     task.title = title.trim();
     task.courseName = courseName.trim();
+    task.description = description.trim();
     task.deadline = deadline;
     task.estimatedMinutes = estimatedMinutes;
   }
